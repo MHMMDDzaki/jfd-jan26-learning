@@ -1,0 +1,44 @@
+<!-- <h1>function basic</h1>
+<script>
+    function salamKenal (nama_orang = "default") {
+        var hasil = ''
+        nama_orang.forEach(nama => {
+            console.log("Salken "+ nama)
+            hasil = hasil + `Salken ${nama}<br>`
+        });
+        document.writeln(hasil)
+    }
+
+    var nama_orang = ["dzaki","elgy","aji"]
+
+    salamKenal(nama_orang)
+</script> -->
+
+<h1>function advanced</h1>
+<script>
+
+function proses_perhitungan_gaji(staff, bulanTahun, gajiPerHari, hariKerja, jamLembur=0) {
+    var gajian       = gajiPerHari * hariKerja
+    var upahLembur   = (gajiPerHari / 8) * jamLembur
+    var totalGajian  = gajian + upahLembur
+    cetak_slip_gaji(staff, bulanTahun, gajian, upahLembur, totalGajian)
+}
+
+function cetak_slip_gaji(namaStaff, periode, nominalGaji, nominalLembur, totalGajian) {
+    // console.log(
+    //    'Slip Gaji Periode ' + periode + '\n' +
+    //    'Staff: ' + namaStaff + '\n' +
+    //    'Gaji: ' + nominalGaji.toLocaleString('id-ID') + '\n' +
+    //    'Lembur: ' + nominalLembur.toLocaleString('id-ID') + '\n' +
+    //    'Total: ' + totalGajian.toLocaleString('id-ID')
+    // )
+    console.log(
+       `Slip Gaji Periode  ${periode}
+       Staff:    ${namaStaff}
+       Gaji:     ${nominalGaji.toLocaleString('id-ID')}
+       Lembur:   ${nominalLembur.toLocaleString('id-ID')}
+       Total:    ${totalGajian.toLocaleString('id-ID')}`
+    )
+}
+
+proses_perhitungan_gaji('Robi', 'Jan 2026', 170000, 19, 5)
