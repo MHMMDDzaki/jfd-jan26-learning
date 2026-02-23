@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Employee</title>
+    <style>body { font-family: sans-serif; padding: 20px; } label { font-weight: bold; }</style>
+</head>
+<body>
+    <h2>Edit Employee</h2>
+    <form action="/update/<%= data.id %>" method="post">
+        <p>
+            <label>Nama:</label><br>
+            <input type="text" name="nama" value="<%= data.nama %>" required>
+        </p>
+        <p>
+            <label>Umur:</label><br>
+            <input type="number" name="umur" value="<%= data.umur %>" required>
+        </p>
+        <p>
+            <label>Agama:</label><br>
+            <select name="agama_id" required>
+                <% agama.forEach(function(item){ %>
+                    <option value="<%= item.id %>" <%= data.agama_id == item.id ? 'selected' : '' %>>
+                        <%= item.nama %>
+                    </option>
+                <% }); %>
+            </select>
+        </p>
+        <p>
+            <label>Jabatan:</label><br>
+            <select name="jabatan_id" required>
+                <% jabatan.forEach(function(item){ %>
+                    <option value="<%= item.id %>" <%= data.jabatan_id == item.id ? 'selected' : '' %>>
+                        <%= item.nama %>
+                    </option>
+                <% }); %>
+            </select>
+        </p>
+        <button type="submit">Update</button>
+        <a href="/">Cancel</a>
+    </form>
+</body>
+</html>

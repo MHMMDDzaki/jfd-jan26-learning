@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment variables (Safety first: never commit secrets)
+.env
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+logs
+*.log
+
+# OS generated files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor specific
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Optional: Ignore the database config if it contains real passwords
+# config/database.js

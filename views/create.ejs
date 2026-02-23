@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Add Employee</title>
+    <style>body { font-family: sans-serif; padding: 20px; } label { font-weight: bold; }</style>
+</head>
+<body>
+    <h2>Add New Employee</h2>
+    <form action="/store" method="post">
+        <p>
+            <label>Nama:</label><br>
+            <input type="text" name="nama" required>
+        </p>
+        <p>
+            <label>Umur:</label><br>
+            <input type="number" name="umur" required>
+        </p>
+        <p>
+            <label>Agama:</label><br>
+            <select name="agama_id" required>
+                <option value="">-- Select Religion --</option>
+                <% agama.forEach(function(item){ %>
+                    <option value="<%= item.id %>"><%= item.nama %></option>
+                <% }); %>
+            </select>
+        </p>
+        <p>
+            <label>Jabatan:</label><br>
+            <select name="jabatan_id" required>
+                <option value="">-- Select Position --</option>
+                <% jabatan.forEach(function(item){ %>
+                    <option value="<%= item.id %>"><%= item.nama %></option>
+                <% }); %>
+            </select>
+        </p>
+        <button type="submit">Save</button>
+        <a href="/">Cancel</a>
+    </form>
+</body>
+</html>
